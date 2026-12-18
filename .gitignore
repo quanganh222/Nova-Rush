@@ -1,0 +1,41 @@
+# Unity regenerates these local folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/[Bb]uild/
+/[Bb]uilds/
+/ExportedObj/
+/.gradle/
+
+# IDE files generated from Unity
+/.vs/
+/.vscode/
+/.idea/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.unityproj
+*.opendb
+*.VC.db
+*.log
+.DS_Store
+Thumbs.db
+
+# Root-level exports and gameplay recordings
+/*.unitypackage
+/*.mp4
+/*.apk
+/*.aab
+/*.exe
+/*.zip
+
+# Keep Assets (including .meta), Packages and ProjectSettings in Git
