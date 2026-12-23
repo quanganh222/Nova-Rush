@@ -33,7 +33,7 @@ Mỗi viên đạn của người chơi trúng mục tiêu sẽ trừ 1 máu.
 - Người chơi bắt đầu với 3 mạng. Trúng đạn địch mất 1 mạng. Trong 2 giây nhấp nháy sau khi mất mạng, tàu được miễn sát thương từ đạn địch.
 - Đâm vào thiên thạch hoặc tàu địch luôn mất 1 mạng, kể cả khi đang nhấp nháy. Va chạm này không cộng điểm và bắt đầu lại thời gian nhấp nháy nếu tàu còn mạng.
 
-### Script trong Assets/Lab01_SpaceShooter/Scripts
+### Script trong Assets/Scripts/lab01
 
 - **GameManager.cs** quản lý điểm, mạng, âm thanh, hiệu ứng nổ, giới hạn camera, hiển thị và tải lại scene.
 - **PlayerShip.cs** đọc Player/Move và Player/Attack, xoay theo chuột, giới hạn vị trí, bắn và xử lý miễn sát thương từ đạn.
@@ -46,10 +46,44 @@ Chỉnh tốc độ, bán kính, máu, điểm và tốc độ bắn trên Prefa
 
 ### Cách kiểm tra va chạm của đạn
 
-Ở tốc độ cao, viên đạn có thể bay từ phía trước sang phía sau một thiên thạch chỉ trong một khung hình. Để tránh bỏ sót, [Bullet.cs](Assets/Lab01_SpaceShooter/Scripts/Bullet.cs) kiểm tra cả đoạn đường đạn đi qua.
+Ở tốc độ cao, viên đạn có thể bay từ phía trước sang phía sau một thiên thạch chỉ trong một khung hình. Để tránh bỏ sót, [Bullet.cs](Assets/Scripts/lab01/Bullet.cs) kiểm tra cả đoạn đường đạn đi qua.
 
 1. Xác định đoạn bay từ vị trí hiện tại đến vị trí kế tiếp. Với đạn dài của người chơi, mở rộng hai đầu đoạn để tính cả phần đầu và đuôi đạn.
 2. Dùng `Vector3.Dot` để chiếu tâm mục tiêu lên hướng bay. Dùng `Mathf.Clamp` để tìm điểm gần tâm mục tiêu nhất trên đoạn bay.
 3. Nếu `Vector3.Distance` từ điểm này đến tâm mục tiêu không vượt quá tổng hai bán kính, đạn trúng mục tiêu.
 4. Nếu đạn người chơi đi qua nhiều mục tiêu trong cùng một khung hình, chỉ mục tiêu mà đạn chạm đầu tiên mất máu.
 
+## Lab 02 – Space Shooter UI
+
+Mở [Lab02_Start](Assets/Lab02_SpaceShooterUI/Scenes/Lab02_Start.unity) rồi nhấn Play trong Unity 6000.3.9f1. Scene này đứng đầu danh sách build. Để chơi riêng Lab 01, mở lại `Lab01_Game`.
+
+### Tính năng và thao tác
+
+- **Start** hiển thị điểm cao nhất. Chọn bánh răng để đổi giữa Nebula, Ocean và Solar hoặc bật/tắt nhạc. Giao diện đổi màu ngay. PlayerPrefs lưu theme, trạng thái nhạc và kỷ lục trên máy.
+- **Play** mở `Lab02_Loading`. Thanh tiến trình, phần trăm và vòng xoay hiển thị trong khi LoadSceneAsync tải `Lab02_Game`, bản sao của scene Lab 01 có thêm Canvas.
+- **Game** giữ cách điều khiển của Lab 01. HUD có thanh máu, điểm và đồng hồ phút/giây. Nút Pause dừng thế giới và đồng hồ. Chọn Resume để tiếp tục, Replay để tải lại ván hoặc Home để về menu. Nhấn nút UI không bắn đạn.
+- **Result** hiển thị điểm, kỷ lục và nút Replay, Home. Chỉ hiện New Record và phát nhạc báo khi điểm vượt kỷ lục trước đó.
+- Canvas Scaler lấy chiều cao 1080 làm mốc cho 16:9 và 20:9. DOTween tạo chuyển động tàu, vòng tải, phản hồi nút, hiệu ứng điểm, mở/đóng popup và chuyển âm lượng giữa hai bản nhạc.
+
+### Thay đổi Lab 01
+
+- [GameManager.cs](Assets/Scripts/lab01/GameManager.cs) phát `onScoreChanged`, `onLivesChanged` và `onGameOver`. Cờ HasCanvasHud tắt OnGUI và phím R của giao diện cũ khi HUD mới hoạt động.
+- [PlayerShip.cs](Assets/Scripts/lab01/PlayerShip.cs) ngừng điều khiển khi tạm dừng và kiểm tra EventSystem trước khi bắn.
+
+### Script mới trong [Lab02_SpaceShooterUI/Scripts](Assets/Lab02_SpaceShooterUI/Scripts)
+
+| Script | Nhiệm vụ |
+| --- | --- |
+| StartScreen.cs | Hiển thị kỷ lục, chuyển đến Loading, mở cài đặt và tạo chuyển động cho tàu. |
+| LoadingScreen.cs | Tải scene bất đồng bộ, đổi tiến độ từ 0–0,9 thành 0–100% rồi kích hoạt scene. |
+| GameScreen.cs | Nghe sự kiện điểm, mạng và kết thúc từ Lab 01, cập nhật đồng hồ và mở popup. |
+| Popup.cs | Dùng thời gian thực để mở và đóng popup ngay cả khi Time.timeScale bằng 0. |
+| SettingPopup.cs | Xử lý chọn màu và bật/tắt nhạc. |
+| PausePopup.cs | Tiếp tục ván, chơi lại hoặc trở về menu. |
+| ResultPopup.cs | So sánh và lưu kỷ lục, hiển thị kết quả, cho phép chơi lại hoặc về menu. |
+| ThemeManager.cs | Áp màu theo vai trò của mỗi thành phần và thông báo khi đổi bảng màu. |
+| AudioManager.cs | Giữ nguồn nhạc xuyên scene bằng DontDestroyOnLoad, chuyển âm lượng và phát âm thanh UI. |
+| ButtonFeedback.cs | Thu nhỏ nút khi nhấn, khôi phục khi thả và phát tiếng bấm. |
+
+### Nguồn 
+- [DOTween](https://dotween.demigiant.com/license.php) của Demigiant theo giấy phép DOTween. Project sử dụng bản lõi và các module trong Assets/Plugins/Demigiant/DOTween. UI dùng Unity UI, TextMesh Pro và Input System của Unity.

@@ -43,7 +43,7 @@ namespace Lab01
         private void Update()
         {
             GameManager game = GameManager.Instance;
-            if (game.IsGameOver) return;
+            if (game.IsGameOver || Time.timeScale == 0f) return;
             Move(game.Bounds);
             // Không có chuột thì vẫn di chuyển được, chỉ bỏ qua phần ngắm và bắn.
             if (Mouse.current == null) return;
@@ -53,7 +53,7 @@ namespace Lab01
                 transform.LookAt(target);
 
             // Giữ nút bắn và chờ đủ thời gian giữa hai phát để tránh bắn một viên mỗi khung hình.
-            if (_attack.IsPressed() && Time.time >= _nextShot)
+            if (_attack.IsPressed() && Time.time >= _nextShot && !IsPointerOnUI())
             {
                 // Tạo bản sao Prefab tại nòng, cùng hướng với mũi tàu ở thời điểm bắn.
                 Instantiate(_bullet, _muzzle.position, transform.rotation);
@@ -61,6 +61,17 @@ namespace Lab01
                 // Ví dụ 8 viên/giây tương ứng khoảng chờ tối thiểu 1/8 = 0,125 giây.
                 _nextShot = Time.time + 1f / _fireRate;
             }
+        }
+
+        private bool IsPointerOnUI()
+        {
+            var events = UnityEngine.EventSystems.EventSystem.current;
+            if (events == null) return false;
+            var pointer = new UnityEngine.EventSystems.PointerEventData(events);
+            pointer.position = Mouse.current.position.ReadValue();
+            var hits = new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();
+            events.RaycastAll(pointer, hits);
+            return hits.Count > 0;
         }
 
         private void Move(Vector3 bounds)
@@ -112,4 +123,5 @@ namespace Lab01
         }
     }
 }
+
 

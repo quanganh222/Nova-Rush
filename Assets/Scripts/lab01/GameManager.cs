@@ -20,6 +20,11 @@ namespace Lab01
         public int Score { get; private set; }
         public int Lives { get; private set; }
         // Tính trực tiếp từ số mạng để tránh phải cập nhật thêm một biến trạng thái riêng.
+        public event System.Action<int> onScoreChanged;
+        public event System.Action<int> onLivesChanged;
+        public event System.Action onGameOver;
+        public bool HasCanvasHud { get; set; }
+        public int StartingLives => _startingLives;
         public bool IsGameOver => Lives <= 0;
         // Camera nhìn thẳng xuống gốc tọa độ nên góc trên phải cho biết nửa chiều rộng và chiều cao vùng chơi.
         public Vector3 Bounds => GetScreenPoint(new Vector2(Screen.width, Screen.height));
@@ -65,16 +70,19 @@ namespace Lab01
             Instantiate(_explosion, position, Quaternion.identity);
             PlaySound(sound);
             Score += points;
+            if (points != 0) onScoreChanged?.Invoke(Score);
         }
 
         public void LoseLife(Vector3 position, AudioClip hitSound)
         {
             // Trừ một mạng trước khi kiểm tra để lần trúng cuối cùng kích hoạt Game Over ngay.
             Lives--;
+            onLivesChanged?.Invoke(Lives);
             if (IsGameOver)
             {
                 Explode(position, hitSound, 0);
                 PlaySound(_gameOverSound);
+                onGameOver?.Invoke();
             }
             else PlaySound(hitSound);
         }
@@ -82,13 +90,14 @@ namespace Lab01
         private void Update()
         {
             // Chỉ nhận lần nhấn R sau khi hết mạng. Tải lại scene để khởi tạo điểm, mạng và các đối tượng từ đầu.
-            if (IsGameOver && Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
+            if (!HasCanvasHud && IsGameOver && Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
                 SceneManager.LoadScene(gameObject.scene.path);
         }
 
         // Unity gọi OnGUI để vẽ điểm, mạng và thông báo kết thúc trên màn hình.
         private void OnGUI()
         {
+            if (HasCanvasHud) return;
             GUIStyle label = new GUIStyle(GUI.skin.label);
             label.fontSize = Mathf.Max(16, Screen.height / 36);
             label.fontStyle = FontStyle.Bold;
@@ -107,4 +116,5 @@ namespace Lab01
         }
     }
 }
+
 
