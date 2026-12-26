@@ -17,6 +17,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Lab01_SpaceShooter/Scenes/Lab01_Game.unity
     guid: c3c24267976fd497ca99bc76872cb894
+  - enabled: 1
+    path: Assets/Lab03_CloudJumping/Scenes/Lab03_Game.unity
+    guid: e9b744d08cc1f4edcada4bebc69cbdd0
+  - enabled: 1
+    path: Assets/Lab03_CloudJumping/Scenes/Lab03_Start.unity
+    guid: 9bb3bd91b79c4364c98fa39740c013ce
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

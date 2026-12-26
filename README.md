@@ -87,3 +87,51 @@ Mở [Lab02_Start](Assets/Lab02_SpaceShooterUI/Scenes/Lab02_Start.unity) rồi n
 
 ### Nguồn 
 - [DOTween](https://dotween.demigiant.com/license.php) của Demigiant theo giấy phép DOTween. Project sử dụng bản lõi và các module trong Assets/Plugins/Demigiant/DOTween. UI dùng Unity UI, TextMesh Pro và Input System của Unity.
+
+## Lab 03 – Cloud Jumping
+
+Mở `Assets/Lab03_CloudJumping/Scenes/Lab03_Start.unity` rồi nhấn Play trong Unity. Chọn Play trên menu hoặc nhấn Space để vào Lab03_Game. Cảnh khởi động mặc định của project vẫn là Lab02_Start.
+
+| Điều khiển | Tác dụng |
+|---|---|
+| A/D hoặc ←/→ | Di chuyển và quay mặt |
+| Space | Nhảy khi đứng trên mây |
+| Chuột trái | Vung gậy về phía trước |
+| Chuột phải | Ngắm vào thân mây và dịch chuyển đến mây đầu tiên tia chạm, tốn 25 năng lượng khi thành công |
+| Esc hoặc nút Pause | Tạm dừng, tiếp tục. Replay chơi lại Lab 03, Home về menu Cloud Jumping |
+
+### Tính năng
+
+- Màn chơi ngang bắt đầu với 11 mây, sinh thêm mây và quái theo quãng đường. Camera bám mượt, rơi khỏi màn hình hoặc hết máu thì kết thúc.
+- Mây trắng rơi sau 1,5 giây kể từ khi đặt chân lên. Mây băng cũng rơi và tiếp tục trượt khi thả phím. Mây vàng cố định có quà.
+- Nhân vật có 3 máu, 100 năng lượng. Mỗi lần tiếp xúc với quái mất 1 máu. Nhấp nháy chỉ báo sát thương. Gậy đánh được quái phía trước cả khi vung ra và thu về, được ưu tiên khi quái lao vào lúc đánh. Tim hồi 1 máu, tinh thể hồi 25 năng lượng, xu cộng 1 tiền.
+- HUD hiển thị máu, năng lượng, tiền, điểm và hướng dẫn phím. Điểm bằng phần nguyên của quãng đường xa nhất đi sang phải cộng 10 điểm mỗi xu. Kỷ lục chỉ giữ trong phiên chơi hiện tại, kể cả khi Replay hoặc về Home. Dừng Play rồi chạy lại hoặc mở lại ứng dụng sẽ đặt kỷ lục về 0.
+
+### Script trong Assets/Lab03_CloudJumping/Scripts
+
+| File | Nhiệm vụ |
+|---|---|
+| IDamageable.cs | Quy định cách nhận sát thương. |
+| ICollectable.cs | Quy định cách trao vật phẩm cho nhân vật. |
+| StartScreen.cs | Hiển thị kỷ lục Cloud Jumping và mở Lab03_Game. |
+| PlayerMover.cs | Đọc bàn phím, kiểm tra mặt mây, đổi ma sát và vận tốc Rigidbody trong FixedUpdate. |
+| PlayerStats.cs | Quản lý máu, tiền, năng lượng, nhận sát thương và phát sự kiện thay đổi. |
+| PlayerCombat.cs | Vung gậy và tìm quái phía trước bằng OverlapSphere. |
+| PlayerTeleport.cs | Chiếu chuột lên mặt phẳng chơi, Raycast vào layer Cloud, vẽ tia và trừ năng lượng. |
+| CameraFollow.cs | Bám theo người chơi và kiểm tra mép dưới màn hình. |
+| Cloud.cs | Điều khiển trượt, hẹn giờ và di chuyển mây rơi. |
+| CloudSpawner.cs | Sinh mây, quái, phần thưởng và dọn cụm ở xa. |
+| FlyingMonster.cs | Tuần tra ngang, gây và nhận sát thương. |
+| Reward.cs | Trao quà một lần và chạy hiệu ứng nhặt. |
+| GameManager.cs | Điều phối trạng thái, điểm, âm thanh, kỷ lục và kết thúc. |
+| GameScreen.cs | Cập nhật HUD và mở popup. |
+| PausePopup.cs | Tiếp tục, chơi lại, về menu. |
+| ResultPopup.cs | Hiện điểm, tiền và kỷ lục, xử lý chơi lại hoặc về menu. |
+
+### Dùng lại và giấy phép
+
+- Không sửa script hay scene Lab 01, Lab 02. Dùng lại AudioManager, ButtonFeedback và Popup của Lab 02. Cấu hình chung bổ sung layer Cloud ở vị trí 9 và thêm Lab03_Game và Lab03_Start vào cuối danh sách scene.
+- Lab03_starter của môn học cung cấp scene, Prefab, mây, tim, xu và công cụ Editor/Lab03Setup.cs tạo layer Cloud. Mây, tim và xu làm riêng cho môn học, không có giấy phép phân phối riêng được ghi trong gói.
+- Kenney Space Kit và hiệu ứng âm thanh Kenney theo CC0. Xem `Models/License.txt` và `Audio/License.txt` trong Lab03_CloudJumping.
+- Lab 02 cung cấp sprite UI, icon Material Design của Google và font Roboto (Apache 2.0), nhạc môn học dùng tự do và âm thanh Kenney CC0. Xem README và Audio/License.txt của Lab 02. Hiệu ứng dùng [DOTween của Demigiant](https://dotween.demigiant.com/license.php).
+
